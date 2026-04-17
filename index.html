@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuraEase V1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Rajdhani', 'sans-serif'],
+              mono: ['Rajdhani', 'monospace'], // Using Rajdhani for mono feel as well to keep style consistent
+            },
+            colors: {
+              background: '#0b1121', // Deep Space
+              surface: '#162032',    // Dark Panel
+              primary: '#0ea5e9',    // Sky 500 (Neon-ish)
+              regulated: '#00B5AD',  // Green-blue
+              active: '#F5A623',     // Amber-yellow
+              overwhelmed: '#E67E22',// Orange-red
+              shutdown: '#6C5CE7',   // Grey-purple
+              learning: '#A0C4FF',   // Soft white-blue
+            },
+            animation: {
+              'spin-slow': 'spin 10s linear infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0b1121;
+        color: #e2e8f0;
+        overflow: hidden; /* App handles scrolling */
+      }
+      /* Hide scrollbar for cleaner UI */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
